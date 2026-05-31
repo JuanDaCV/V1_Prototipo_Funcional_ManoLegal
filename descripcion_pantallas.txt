@@ -1,0 +1,420 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    DESCRIPCIÓN DE PANTALLAS - MANO LEGAL APP
+═══════════════════════════════════════════════════════════════════════════════
+
+Documento creado para describir visualmente las principales pantallas de la 
+aplicación ManoLegal, sin utilizar términos técnicos de programación.
+
+
+───────────────────────────────────────────────────────────────────────────────
+1. DASHBOARD DE CLIENTE
+───────────────────────────────────────────────────────────────────────────────
+
+¿QUÉ APARECE EN PANTALLA?
+
+La pantalla comienza con un gran banner (imagen promocional) que ocupa casi la 
+mitad superior de la pantalla. Este banner tiene un degradado de colores en tonos 
+azules y contiene una imagen de bienvenida para los clientes.
+
+Debajo del banner, aparece un mensaje de bienvenida que dice "Bienvenido a 
+ManoLegal" seguido de un texto explicativo invitando al usuario a explorar los 
+abogados disponibles.
+
+A continuación, se muestra un título que dice "Abogados Disponibles" y debajo de 
+este, aparece una lista vertical de tarjetas, cada una representando a un abogado.
+
+En la esquina superior derecha hay tres líneas horizontales (un icono de menú) 
+que al tocar, abre un menú lateral con opciones de navegación.
+
+
+ELEMENTOS VISUALES
+
+- Banner de bienvenida: Grande, con imagen y degradado de colores azules
+- Tarjetas de abogados: Cada tarjeta es un rectángulo que contiene:
+  * Un icono circular en la izquierda (representando la foto del abogado)
+  * El nombre completo del abogado en negrita
+  * Un pequeño rectángulo con la especialidad legal (ej: "Derecho Laboral")
+  * El número de años de experiencia del abogado
+  * Una pequeña flecha en la derecha indicando que se puede hacer clic
+- Menú lateral: Se abre desde la izquierda y muestra:
+  * Nombre y correo del usuario cliente
+  * Opción "Inicio"
+  * Opción "Buscar Abogados"
+  * Opción "Cerrar Sesión"
+
+
+QUÉ PUEDE HACER EL USUARIO
+
+- Deslizar hacia abajo la pantalla para ver más abogados disponibles
+- Tocar cualquier tarjeta de abogado para ver los detalles completos de ese 
+  profesional
+- Abrir el menú lateral tocando las tres líneas horizontales
+- Cerrar su sesión desde el menú lateral
+
+
+CÓMO ESTÁ ORGANIZADA LA INFORMACIÓN
+
+La pantalla está organizada de forma vertical (de arriba hacia abajo):
+1. En la parte superior: El gran banner de bienvenida
+2. En el medio: El mensaje de bienvenida con descripción
+3. En la parte central: La lista vertical de abogados en tarjetas
+4. Las tarjetas están centradas y tienen espacios entre ellas para que se vean 
+   claramente separadas
+
+
+───────────────────────────────────────────────────────────────────────────────
+2. DASHBOARD DE ABOGADO
+───────────────────────────────────────────────────────────────────────────────
+
+¿QUÉ APARECE EN PANTALLA?
+
+La pantalla muestra un saludo personalizado que dice "¡Bienvenido, [Nombre del 
+Abogado]!" en la parte superior.
+
+Justo debajo aparece un indicador de estado que muestra si el abogado está 
+verificado en la plataforma. Si lo está, aparece un círculo verde con un 
+símbolo de verificación. Si aún no está verificado, aparece un círculo naranja 
+con un símbolo de información.
+
+Luego, hay una tarjeta grande que invita al abogado a ver y editar su perfil, 
+con el texto "Ver Mi Perfil" y una descripción que dice "Edita tu biografía y 
+revisa tu información".
+
+La pantalla también muestra una sección que dice "Próximamente", indicando que 
+hay más funcionalidades que estarán disponibles en el futuro.
+
+En la esquina superior izquierda hay un ícono de menú (tres líneas).
+
+
+ELEMENTOS VISUALES
+
+- Saludo personalizado: Texto grande en negrita
+- Indicador de estado de verificación: 
+  * Rectángulo redondeado con fondo verde claro y texto verde si está verificado
+  * Rectángulo redondeado con fondo naranja claro y texto naranja si no está 
+    verificado
+  * Incluye un ícono descriptivo
+- Tarjeta "Ver Mi Perfil": 
+  * Rectángulo blanco elevado (con sombra)
+  * Icono en forma de persona en la izquierda
+  * Texto "Ver Mi Perfil" en negrita
+  * Descripción adicional
+  * Flecha en la derecha indicando navegación
+- Menú lateral: 
+  * Nombre y correo del abogado
+  * Opción "Inicio"
+  * Opción "Mi Perfil"
+  * Opción "Solicitudes de Casos"
+  * Opción "Cerrar Sesión"
+
+
+QUÉ PUEDE HACER EL USUARIO
+
+- Tocar la tarjeta "Ver Mi Perfil" para acceder a la pantalla de edición de su 
+  perfil
+- Ver su estado de verificación y entender si su perfil está completamente 
+  validado
+- Abrir el menú lateral para acceder a otras opciones
+- Acceder a sus solicitudes de casos desde el menú
+- Cerrar su sesión
+
+
+CÓMO ESTÁ ORGANIZADA LA INFORMACIÓN
+
+La pantalla está dividida en bloques verticales:
+1. Encabezado con saludo personalizado
+2. Indicador de estado (con colores que indican el estado)
+3. Tarjeta de acceso rápido al perfil
+4. Sección de funcionalidades futuras
+
+
+───────────────────────────────────────────────────────────────────────────────
+3. DASHBOARD DE ADMINISTRADOR
+───────────────────────────────────────────────────────────────────────────────
+
+¿QUÉ APARECE EN PANTALLA?
+
+La pantalla muestra dos grandes tablas (como hojas de cálculo) con información 
+importante.
+
+La primera tabla, titulada "Clientes registrados", muestra todos los clientes 
+que se han inscrito en la aplicación. Cada fila representa un cliente diferente.
+
+La segunda tabla, titulada "Abogados registrados", muestra todos los abogados 
+en el sistema, y aquí el administrador puede verificar o rechazar abogados.
+
+En la parte superior de la pantalla hay un ícono de menú y el título "Panel de 
+Administrador".
+
+
+ELEMENTOS VISUALES
+
+- Dos tablas con columnas y filas:
+  
+  Tabla de Clientes:
+  * Columna "ID": Número de identificación
+  * Columna "Nombre": Nombre completo del cliente
+  * Columna "Correo": Dirección de correo electrónico
+  * Columna "Nacimiento": Fecha de nacimiento
+
+  Tabla de Abogados:
+  * Columna "ID": Número de identificación
+  * Columna "Nombre": Nombre completo del abogado
+  * Columna "Correo": Dirección de correo electrónico
+  * Columna "Especialidad": Área del derecho que practica
+  * Columna "Verificado": Estado de verificación (Si/No)
+  * Columna "Documentos": Resumen de documentos subidos
+  * Columna "Acción": Botón para verificar o quitar verificación
+
+- Menú lateral simple con: Encabezado "Administrador" y opción "Cerrar sesión"
+
+
+QUÉ PUEDE HACER EL USUARIO
+
+- Deslizar las tablas hacia los lados para ver todas las columnas (si la pantalla 
+  no es lo suficientemente ancha)
+- Deslizar hacia abajo para ver más filas en cada tabla
+- Hacer clic en los botones de acción en la tabla de abogados para:
+  * Verificar un abogado (si aún no está verificado)
+  * Quitar la verificación de un abogado (si ya está verificado)
+- Ver la información completa de cada cliente y abogado registrado
+
+
+CÓMO ESTÁ ORGANIZADA LA INFORMACIÓN
+
+La información está organizada en un formato de tablas, similar a una hoja de 
+cálculo:
+
+1. Cada fila representa una persona (cliente o abogado)
+2. Las columnas contienen diferentes datos sobre esa persona
+3. Las tablas están una debajo de la otra, separadas claramente
+4. La tabla de clientes es de consulta (solo para ver)
+5. La tabla de abogados permite acciones (verificar o rechazar)
+
+
+───────────────────────────────────────────────────────────────────────────────
+4. VISUALIZACIÓN DE ABOGADOS (LISTADO)
+───────────────────────────────────────────────────────────────────────────────
+
+¿QUÉ APARECE EN PANTALLA?
+
+Esta pantalla es parte del Dashboard de Cliente y muestra una lista de abogados 
+disponibles en la plataforma. Es donde el cliente ve y elige qué abogado quiere 
+consultar.
+
+La pantalla muestra múltiples tarjetas, cada una representando a un abogado 
+diferente. Estas tarjetas están apiladas verticalmente, una debajo de la otra.
+
+Cada tarjeta es como una pequeña ficha con la información esencial del abogado.
+
+
+ELEMENTOS VISUALES
+
+Cada tarjeta de abogado contiene:
+
+- Un icono circular en la izquierda (placeholder para la foto del abogado, 
+  mostrando un icono de persona)
+- El nombre completo del abogado, escrito en negrita
+- Un pequeño "sello" rectangular con la especialidad legal 
+  (ej: "Derecho Familiar", "Derecho Penal", "Derecho Laboral")
+- Un pequeño texto que indica los años de experiencia
+  (ej: "5 años de experiencia")
+- Una flecha pequeña en la derecha, indicando que se puede presionar la tarjeta
+
+Las tarjetas tienen un fondo blanco y una leve sombra que las hace ver elevadas.
+Entre cada tarjeta hay un pequeño espacio para que se vean separadas claramente.
+
+
+QUÉ PUEDE HACER EL USUARIO
+
+- Ver la información rápida de cada abogado (nombre, especialidad, experiencia)
+- Tocar en cualquier tarjeta para ver los detalles completos del abogado
+- Deslizar hacia abajo para ver más abogados en la lista
+- Si hay muchos abogados, la lista es desplazable
+
+
+CÓMO ESTÁ ORGANIZADA LA INFORMACIÓN
+
+La información está organizada de forma linear vertical:
+
+1. Las tarjetas están apiladas una debajo de la otra
+2. Cada tarjeta tiene dos secciones:
+   - Lado izquierdo: Icono/foto
+   - Lado derecho: Información del abogado (nombre, especialidad, experiencia)
+3. La información del lado derecho está distribuida verticalmente:
+   - Nombre arriba
+   - Especialidad en el medio
+   - Experiencia abajo
+4. A la derecha de todo está la flecha indicadora
+
+
+───────────────────────────────────────────────────────────────────────────────
+5. VISUALIZACIÓN DE PERFIL DE ABOGADO
+───────────────────────────────────────────────────────────────────────────────
+
+¿QUÉ APARECE EN PANTALLA?
+
+La pantalla comienza con una imagen de portada grande que tiene un degradado de 
+colores azules. Esta imagen ocupa la parte superior y es como un "encabezado" 
+visual.
+
+Superpuesta sobre esta imagen, justo en el punto donde se divide con la 
+información del abogado, aparece una foto circular grande del abogado (o un 
+icono si no tiene foto).
+
+Debajo de la foto aparece el nombre completo del abogado en letras grandes y 
+negrita.
+
+Justo después aparece un indicador que muestra el estado de verificación del 
+abogado (verificado o en proceso).
+
+A continuación, hay una tarjeta con información detallada:
+- Su correo electrónico
+- Su especialidad legal
+- Sus años de experiencia
+- Su tarifa o honorarios
+
+Luego aparece una sección titulada "Biografía" donde el abogado ha escrito 
+información sobre su experiencia, formación y áreas de especialidad. Hay un 
+botón que dice "Editar" para que el abogado pueda cambiar esta biografía.
+
+Si el abogado está editando su biografía, aparece un campo de texto grande donde 
+puede escribir o cambiar su información.
+
+
+ELEMENTOS VISUALES
+
+- Imagen de portada: Rectángulo grande en la parte superior con gradiente azul
+- Foto de perfil: Círculo grande con la imagen del abogado, superpuesto sobre 
+  la portada
+- Nombre: Texto en negrita, tamaño grande
+- Estado de verificación: Rectángulo redondeado con color:
+  * Verde si está verificado (con icono de verificación)
+  * Naranja si está en proceso (con icono de información)
+- Tarjeta de información: Rectángulo blanco con sombra que contiene:
+  * Correo (con icono de sobre)
+  * Especialidad (con icono de maletín)
+  * Experiencia (con icono de trabajo)
+  * Tarifa (con icono de dinero)
+  * Separadores entre cada elemento
+- Sección de biografía: Texto descriptivo en un rectángulo de fondo gris claro
+- Botón "Editar": Botón azul para iniciar la edición de la biografía
+
+
+QUÉ PUEDE HACER EL USUARIO
+
+- Ver toda la información completa del abogado
+- Tocar el botón "Editar" para cambiar su biografía personal
+- Escribir su biografía en el campo de texto (máximo 500 caracteres)
+- Guardar los cambios tocando el botón "Guardar"
+- Cancelar la edición tocando "Cancelar"
+- Ver el progreso de caracteres mientras escribe
+
+
+CÓMO ESTÁ ORGANIZADA LA INFORMACIÓN
+
+La pantalla está organizada de forma vertical, como un perfil:
+
+1. Encabezado visual con imagen de portada
+2. Foto circular superpuesta
+3. Nombre completo
+4. Estado de verificación
+5. Tarjeta con información estructurada (con divisores)
+6. Sección de biografía
+7. Al final, espacio para contenido adicional
+
+
+───────────────────────────────────────────────────────────────────────────────
+6. MÓDULO DE CONTACTO
+───────────────────────────────────────────────────────────────────────────────
+
+¿QUÉ APARECE EN PANTALLA?
+
+Esta pantalla es donde el cliente ve los detalles completos de un abogado y 
+puede contactarlo. Se accede tocando en una tarjeta de abogado desde el listado.
+
+La pantalla comienza con un área grande (250 píxeles de altura) para una imagen 
+del abogado. Si no hay imagen disponible, muestra un icono de imagen con un 
+mensaje indicando que no hay foto.
+
+Debajo de esto aparece el nombre completo del abogado en letras grandes y 
+negrita.
+
+Luego aparece un pequeño rectángulo que muestra la especialidad legal del 
+abogado.
+
+A continuación, se muestra una tarjeta blanca con información detallada del 
+abogado:
+- Correo electrónico
+- Años de experiencia
+- Tarifa o costo de consulta
+- Estado de verificación en la plataforma
+
+Después, si el abogado ha completado su biografía, aparece una sección titulada 
+"Sobre el Abogado" donde se lee información sobre su experiencia, formación y 
+área de práctica.
+
+Lo más importante: en la parte inferior de la pantalla, FIJA y siempre visible, 
+aparecen DOS BOTONES grandes:
+- Un botón VERDE que dice "WhatsApp" con un icono de chat
+- Un botón AZUL que dice "Correo" con un icono de sobre
+
+Estos botones permiten al cliente contactar directamente al abogado.
+
+
+ELEMENTOS VISUALES
+
+- Imagen de portada: Rectángulo grande (250 de altura) con fondo azul claro y 
+  un icono de imagen (si no hay foto disponible)
+- Nombre: Texto grande y en negrita
+- Especialidad: Pequeño rectángulo redondeado con texto azul sobre fondo azul 
+  claro
+- Tarjeta de información: Rectángulo blanco con sombra que contiene:
+  * Cada dato (correo, experiencia, tarifa, verificación)
+  * Cada dato tiene un pequeño icono a su izquierda
+  * Una línea divisoria horizontal entre cada dato
+- Sección de biografía: Texto en un rectángulo con fondo gris claro
+- Botones de contacto (en la parte inferior, fijos):
+  * Botón verde para WhatsApp: Grande, con icono de chat
+  * Botón azul para Correo: Grande, con icono de sobre
+  * Ambos botones ocupan el ancho de la pantalla, uno al lado del otro
+
+
+QUÉ PUEDE HACER EL USUARIO
+
+- Ver toda la información disponible del abogado
+- Leer la biografía del abogado para entender su experiencia
+- Tocar el botón "WhatsApp": Abre la aplicación WhatsApp (si está instalada) 
+  con un mensaje pre-escrito para iniciar la conversación
+  Mensaje automático: "Hola, me interesa contactar contigo para una consulta 
+  legal."
+- Tocar el botón "Correo": Abre la aplicación de correo del teléfono (o gmail) 
+  con un correo pre-escrito
+  Asunto automático: "Consulta Legal - ManoLegal"
+  Cuerpo automático: Saludo personalizado indicando el interés en una consulta
+- Deslizar hacia arriba para ver toda la información si la pantalla no cabe toda
+
+
+CÓMO ESTÁ ORGANIZADA LA INFORMACIÓN
+
+La pantalla está organizada de forma vertical, como un perfil detallado con dos 
+partes diferenciadas:
+
+PARTE SUPERIOR (Desplazable):
+1. Imagen/foto del abogado
+2. Nombre completo
+3. Especialidad
+4. Información detallada en tarjeta
+5. Biografía del abogado
+
+PARTE INFERIOR (SIEMPRE VISIBLE - Fija):
+6. Barra con dos botones de contacto (WhatsApp y Correo)
+
+Esta separación es importante: mientras el usuario desliza para leer más 
+información, los botones de contacto permanecen siempre visibles en la parte 
+inferior, facilitando que contacte al abogado en cualquier momento.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                                FIN DEL DOCUMENTO
+═══════════════════════════════════════════════════════════════════════════════

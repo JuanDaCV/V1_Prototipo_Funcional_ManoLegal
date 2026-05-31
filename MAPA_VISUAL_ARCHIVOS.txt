@@ -1,0 +1,1246 @@
+================================================================================
+        MAPA DE RUTA VISUAL - ARCHIVOS Y LÍNEAS ESPECÍFICAS
+        Qué abrir, dónde, y qué explicar durante cada momento
+================================================================================
+
+Este documento es una guía PASO A PASO de qué archivos abrir, qué líneas 
+mostrar, y qué decir exactamente.
+
+USE ESTE DOCUMENTO EN PARALELO CON EL GUION TÉCNICO PRINCIPAL
+
+================================================================================
+PREPARACIÓN ANTES DE INICIAR LA EXPOSICIÓN
+================================================================================
+
+1. LIMPIA LA PANTALLA:
+   - Cierra todo excepto VS Code y emulador
+   - Aumenta fuente: Ctrl + (hasta que se vea cómodo en proyector)
+   - Tema oscuro recomendado (menor cansancio visual)
+   
+2. ABRE VS CODE en la carpeta: mano_legal_app
+
+3. EXPANDE LA ESTRUCTURA:
+   lib/
+   ├─ main.dart
+   ├─ controllers/
+   ├─ models/
+   └─ views/
+
+4. DESCARGA ESTOS ARCHIVOS DE REFERENCIA:
+   Cópialo en un note para leer durante la exposición:
+   
+   USUARIO CLIENTE: cliente@test.com / 123456
+   USUARIO ABOGADO: abogado@test.com / 123456
+   USUARIO ADMIN: admin@lexconnect.com / Admin2024*
+
+5. EJECUTA LA APP:
+   flutter run
+   
+   (O abre en emulador si ya está corriendo)
+
+================================================================================
+PARTE 1: PUNTO DE ENTRADA - MAIN.dart
+================================================================================
+
+TIEMPO: 1 minuto (solo para contextualizar)
+
+QUÉ ABRIR:
+[lib/main.dart]
+
+QUÉ MOSTRAR EN PANTALLA:
+
+    import 'package:flutter/material.dart';
+    import 'views/theme/app_theme.dart';
+    import 'views/auth/inicio_app_screen.dart';
+
+    void main() {
+      runApp(const ManoLegalApp());
+    }
+
+    class ManoLegalApp extends StatelessWidget {
+      const ManoLegalApp({super.key});
+
+      @override
+      Widget build(BuildContext context) {
+        return MaterialApp(
+          title: 'ManoLegal',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.lightTheme,  ← AQUÍ DEFINE TEMA
+          home: const InicioAppScreen(),
+        );
+      }
+    }
+
+QUÉ EXPLICAR:
+"main() es el punto de entrada. 
+- runApp() inicia la aplicación
+- MaterialApp es el contenedor principal
+- theme: AppTheme.lightTheme → Aplica colores y estilos a TODA la app
+- home: InicioAppScreen → Primera pantalla que ve el usuario
+
+3 líneas de configuración definen la experiencia completa.
+Esto es eficiencia de código."
+
+RESALTA:
+- Línea 1: Importaciones (muestra cómo se conectan módulos)
+- Línea 13: AppTheme.lightTheme (muestra centralización de diseño)
+- Línea 14: InicioAppScreen (muestra punto de inicio)
+
+NO PROFUNDICES:
+- No expliques StatelessWidget (asume que lo saben)
+- No hables de BuildContext (es Flutter 101)
+
+================================================================================
+PARTE 2: TEMA Y COLORES - AppTheme.dart
+================================================================================
+
+TIEMPO: 30 segundos (mostrar visual, no leer todo)
+
+QUÉ ABRIR:
+[lib/views/theme/app_theme.dart]
+
+QUÉ MOSTRAR EN PANTALLA (Primeras 25 líneas):
+
+    import 'package:flutter/material.dart';
+
+    class AppTheme {
+      static const Color primaryColor = Color(0xFF080C33); // Azul Marino
+      static const Color accentColor = Color(0xFFFFB800);  // Dorado
+      static const Color backColor = Colors.white;
+
+      static ThemeData get lightTheme {
+        return ThemeData(
+          useMaterial3: true,
+          colorScheme: const ColorScheme.light(
+            primary: primaryColor,
+            secondary: accentColor,
+            surface: Colors.white,
+            onPrimary: Colors.white,
+            onSecondary: Colors.black,
+          ),
+          scaffoldBackgroundColor: backColor,
+          appBarTheme: const AppBarTheme(
+            backgroundColor: primaryColor,
+            foregroundColor: Colors.white,
+            elevation: 0,
+            centerTitle: true,
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: primaryColor,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+              textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            ),
+          ),
+
+QUÉ EXPLICAR:
+"Aquí ves centralización de diseño.
+
+COLORES (Línea 4-6):
+- primaryColor: Azul marino (#080C33) → Confianza, profesionalismo
+- accentColor: Dorado (#FFB800) → Énfasis, llamadas a acción
+- backColor: Blanco
+
+¿Por qué estos colores?
+Azul = Mundo legal, seguridad, formalidad
+Dorado = Oportunidad, éxito, diferenciación
+
+THEME (Línea 8+):
+Define TODOS los estilos:
+- ColorScheme: Qué colores se usan dónde
+- AppBarTheme: Barra superior (azul)
+- ElevatedButtonTheme: Botones principales (azul)
+- InputDecorationTheme: Campos (línea 40+)
+
+CAMBIO GLOBAL:
+Si quiero cambiar la app a verde:
+Solo cambio línea 4:
+    static const Color primaryColor = Color(0xFF00AA00);
+
+Y TODA la app se vuelve verde.
+No cambio ninguna otra cosa.
+
+Eso es ESCALABILIDAD DE DISEÑO."
+
+SEÑALA EN LA PANTALLA:
+→ Línea 4: primaryColor (azul marino)
+→ Línea 5: accentColor (dorado)
+→ Línea 17: backgroundColor (lo usa AppBar)
+→ Línea 24: borderRadius (30) = bordes redondeados
+
+================================================================================
+PARTE 3: MODELOS - Cliente y Abogado
+================================================================================
+
+TIEMPO: 1.5 minutos
+
+QUÉ ABRIR PRIMERO:
+[lib/models/cliente_model.dart]
+
+QUÉ MOSTRAR (Completo, líneas 1-80):
+
+    /// ============================================================================
+    /// ARCHIVO: cliente_model.dart
+    /// CAPA MVC: Modelo (Model)
+    /// ============================================================================
+
+    class Cliente {
+      int? id;
+      String nombres;
+      String apellidos;
+      String fechaNacimiento;
+      String correo;
+      String contrasena;
+
+      Cliente({
+        this.id,
+        required this.nombres,
+        required this.apellidos,
+        required this.fechaNacimiento,
+        required this.correo,
+        required this.contrasena,
+      });
+
+      Map<String, dynamic> toMap() {
+        return {
+          'id': id,
+          'nombres': nombres,
+          'apellidos': apellidos,
+          'fecha_nacimiento': fechaNacimiento,
+          'correo': correo,
+          'contrasena': contrasena,
+        };
+      }
+
+      factory Cliente.fromMap(Map<String, dynamic> map) {
+        return Cliente(
+          id: map['id'],
+          nombres: map['nombres'],
+          apellidos: map['apellidos'],
+          fechaNacimiento: map['fecha_nacimiento'],
+          correo: map['correo'],
+          contrasena: map['contrasena'],
+        );
+      }
+    }
+
+QUÉ EXPLICAR:
+"Cliente es una ENTIDAD. Representa un usuario cliente.
+
+ATRIBUTOS (línea 6-11):
+- id: Generado automáticamente por BD
+- nombres, apellidos, etc.: Datos personales
+- ? después del tipo = Puede ser null (id es opcional)
+- required = Obligatorio (no puede ser null)
+
+CONSTRUCTOR (línea 13-20):
+Define cómo crear una instancia:
+    Cliente cliente = Cliente(
+      nombres: 'Juan',
+      apellidos: 'Pérez',
+      fechaNacimiento: '1995-05-15',
+      correo: 'juan@test.com',
+      contrasena: '123456',
+    );
+
+SERIALIZACIÓN (línea 22-31):
+toMap() convierte Cliente a diccionario para insertar en BD:
+
+    Objeto Dart:
+    Cliente { nombres: 'Juan', ... }
+    
+    ↓ toMap()
+    
+    Diccionario:
+    { 'nombres': 'Juan', ... }
+    
+    ↓ database.insert()
+    
+    SQLite
+
+¿Por qué?
+SQLite no entiende objetos Dart. Necesita diccionarios.
+
+DESERIALIZACIÓN (línea 33-43):
+fromMap() hace lo contrario:
+
+    Diccionario de BD:
+    { 'nombres': 'Juan', ... }
+    
+    ↓ fromMap()
+    
+    Objeto Dart:
+    Cliente { nombres: 'Juan', ... }
+
+Ahora puedes usar en la app como objeto tipado."
+
+LUEGO ABRE:
+[lib/models/abogado_model.dart]
+
+QUÉ MOSTRAR (Primeras 80 líneas):
+
+    class Abogado {
+      int? id;
+      String nombres;
+      String apellidos;
+      String fechaNacimiento;
+      String correo;
+      String contrasena;
+      String? fotoPerfil;
+      String? numeroTelefonico;
+      String? especialidad;
+      int? anosExperiencia;
+      String? tarifa;
+      String? sobreTi;
+      String? docCedula;
+      String? docTarjetaProfesional;
+      String? docSirna;
+      String? docDiploma;
+      String? docAntecedentes;
+      String estadoVerificado;
+      
+      // ... constructor y métodos ...
+
+QUÉ EXPLICAR:
+"Abogado es similar a Cliente, pero MÁS COMPLEJO.
+
+COMPARACIÓN:
+┌─────────────────┬──────────────┬─────────────────┐
+│ Atributo        │ Cliente      │ Abogado         │
+├─────────────────┼──────────────┼─────────────────┤
+│ Datos básicos   │ Sí           │ Sí              │
+│ Especialidad    │ No           │ Sí (importante) │
+│ Documentos      │ No           │ Sí (5 archivos) │
+│ Verificación    │ No           │ Sí (gate)       │
+│ Tarifa          │ No           │ Sí              │
+│ Experiencia     │ No           │ Sí              │
+└─────────────────┴──────────────┴─────────────────┘
+
+¿POR QUÉ?
+Clientes: Buscan abogados (información simple)
+Abogados: Ofrecen servicios legales (información compleja)
+
+La base de datos refleja esta diferencia.
+Tabla 'clientes' = 6 columnas
+Tabla 'abogados' = 18 columnas
+
+CAMPOS ESPECIALES:
+
+docCedula, docTarjetaProfesional, docSirna, docDiploma, docAntecedentes:
+Rutas a archivos guardados. En producción, serían URLs a S3 o similar.
+
+estadoVerificado:
+'true' o 'false' en string (porque SQLite no tiene tipo booleano)
+Si es 'true', el abogado es visible para clientes.
+Si es 'false', aún no fue verificado por admin.
+
+MÉTODOS IMPORTANTES:
+    bool get verificado => estadoVerificado.toLowerCase() == 'true';
+    
+Getter que traduce 'true'/'false' a boolean.
+Propósito: En código trabajas con booleanos (true/false)
+          En BD tienes strings ('true'/'false')
+          El getter traduce automáticamente.
+
+Eso es ENCAPSULACIÓN: detalles de almacenamiento ocultos."
+
+RESALTA:
+→ Línea 1-19: Atributos (muestra amplitud de datos)
+→ Diferencia entre Cliente (6 campos) y Abogado (18 campos)
+→ Explica por qué la complejidad es necesaria
+
+NO MUESTRES:
+- Toda la clase (es muy larga)
+- El constructor completo (asume que lo entienden)
+- Métodos de serialización (ya lo explicaste en Cliente)
+
+================================================================================
+PARTE 4: BASE DE DATOS - DatabaseHelper.dart
+================================================================================
+
+TIEMPO: 2 minutos
+
+QUÉ ABRIR:
+[lib/controllers/db_helper.dart]
+
+PRIMERO MUESTRA: El Singleton Pattern (líneas 30-35)
+
+    class DatabaseHelper {
+      static final DatabaseHelper instance = DatabaseHelper._init();
+      static Database? _database;
+
+      DatabaseHelper._init();
+
+QUÉ EXPLICAR:
+"Singleton = Una sola instancia.
+
+¿Por qué?
+No queremos 10 conexiones a la base de datos.
+Queremos 1 conexión compartida.
+
+Así se usa:
+    final dbHelper = DatabaseHelper.instance;  // Siempre la MISMA instancia
+    final db = await dbHelper.database;
+
+Si creas múltiples instancias, consumes memoria.
+Si abres múltiples conexiones, pueden haber conflictos.
+Singleton = Eficiencia + Seguridad."
+
+LUEGO MUESTRA: El método database getter (líneas 37-44)
+
+    Future<Database> get database async {
+      if (_database != null) return _database!;
+      _database = await _initDB('manolegal.db');
+      return _database!;
+    }
+
+QUÉ EXPLICAR:
+"Lazy initialization (inicialización perezosa).
+
+Lógica:
+1. ¿Ya existe _database? → Retorna
+2. Si no → Crea la BD llamando _initDB()
+3. Guarda en _database
+4. Retorna
+
+Beneficio:
+No creas la BD hasta que realmente la necesites.
+Si la app nunca hace operaciones de BD, nunca la inicializa.
+Es eficiencia de recursos."
+
+LUEGO MUESTRA: La creación de tablas (líneas 65-105)
+
+    Future _createDB(Database db, int version) async {
+      const idType = 'INTEGER PRIMARY KEY AUTOINCREMENT';
+      const textType = 'TEXT NOT NULL';
+      const textNullable = 'TEXT';
+
+      // Tabla de clientes
+      await db.execute('''
+    CREATE TABLE clientes (
+      id $idType,
+      nombres $textType,
+      apellidos $textType,
+      fecha_nacimiento $textType,
+      correo $textType UNIQUE,
+      contrasena $textType
+    )
+    ''');
+
+      // Tabla de abogados
+      await db.execute('''
+    CREATE TABLE abogados (
+      id $idType,
+      nombres $textType,
+      apellidos $textType,
+      fecha_nacimiento $textType,
+      correo $textType UNIQUE,
+      contrasena $textType,
+      foto_perfil $textNullable,
+      numero_telefonico $textNullable,
+      especialidad $textNullable,
+      anos_experiencia INTEGER,
+      tarifa $textNullable,
+      sobre_ti $textNullable,
+      doc_cedula $textNullable,
+      doc_tarjeta_profesional $textNullable,
+      doc_sirna $textNullable,
+      doc_diploma $textNullable,
+      doc_antecedentes $textNullable,
+      estado_verificado TEXT NOT NULL DEFAULT 'false'
+    )
+    ''');
+    }
+
+QUÉ EXPLICAR (SQL Schema):
+
+"Esto es SQL puro. Aquí ves las tablas.
+
+TABLA CLIENTES:
+┌─────────────────┬────────────────────┐
+│ Columna         │ Tipo y restricción │
+├─────────────────┼────────────────────┤
+│ id              │ INTEGER PRIMARY KEY│  ← Identificador único
+│ nombres         │ TEXT NOT NULL      │  ← Obligatorio
+│ apellidos       │ TEXT NOT NULL      │
+│ fecha_nacimiento│ TEXT NOT NULL      │
+│ correo          │ TEXT UNIQUE        │  ← No repetidos
+│ contrasena      │ TEXT NOT NULL      │
+└─────────────────┴────────────────────┘
+
+TABLA ABOGADOS:
+Igual a clientes + campos profesionales
+
+CONSTRAINT IMPORTANTE - UNIQUE:
+    correo $textType UNIQUE
+    
+¿Qué significa?
+No puede haber dos filas con el mismo correo.
+Si intento insertar correo que ya existe → BD rechaza.
+Es protección a nivel de base de datos.
+
+PRIMARY KEY AUTOINCREMENT:
+    id INTEGER PRIMARY KEY AUTOINCREMENT
+    
+¿Qué significa?
+- PRIMARY KEY: Identificador único
+- AUTOINCREMENT: Se asigna automáticamente
+  
+  Primer cliente: id=1
+  Segundo cliente: id=2
+  Etc.
+  
+No necesito calcular, la BD lo hace.
+
+DEFAULT 'false':
+    estado_verificado TEXT NOT NULL DEFAULT 'false'
+    
+Cuando insertes un abogado nuevo:
+Si NO especificas estado_verificado, automáticamente es 'false'.
+No es verificado hasta que admin lo verifique.
+
+VARIABLES CONSTANTES (líneas 67-69):
+    const idType = 'INTEGER PRIMARY KEY AUTOINCREMENT';
+    const textType = 'TEXT NOT NULL';
+    const textNullable = 'TEXT';
+    
+¿Por qué?
+Reutilización. En lugar de escribir
+    'INTEGER PRIMARY KEY AUTOINCREMENT'
+10 veces, lo escribes una vez en $idType.
+Es DRY (Don't Repeat Yourself)."
+
+RESALTA:
+→ Línea 30-35: Singleton pattern
+→ Línea 37-44: Lazy initialization
+→ Línea 72: PRIMARY KEY AUTOINCREMENT
+→ Línea 75: UNIQUE constraint
+→ Línea 87: DEFAULT 'false'
+
+================================================================================
+PARTE 5: AUTENTICACIÓN - AuthController.dart
+================================================================================
+
+TIEMPO: 2 minutos
+
+QUÉ ABRIR:
+[lib/controllers/auth_controller.dart]
+
+PRIMERO MUESTRA: El método registerCliente (líneas 27-48)
+
+    Future<bool> registerCliente(Cliente cliente) async {
+      final db = await _dbHelper.database;
+      try {
+        await db.insert(
+          'clientes',
+          cliente.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.fail,
+        );
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+QUÉ EXPLICAR:
+"Registro de cliente. Pasos:
+
+1. Obtener instancia de BD
+2. Ejecutar INSERT
+   - Tabla: 'clientes'
+   - Datos: cliente.toMap() (el diccionario)
+   - conflictAlgorithm.fail: Si falla (ej: correo duplicado), retorna error
+3. Si INSERT exitoso → Retorna true
+4. Si hay excepción → Retorna false
+
+¿Cuándo retorna false?
+- Correo ya existe (UNIQUE constraint fallido)
+- Dato inválido
+- Disco lleno
+- Etc.
+
+En login_screen.dart:
+    if (registerCliente(cliente)) {
+      // Registro exitoso
+    } else {
+      showError('Correo ya registrado');
+    }"
+
+LUEGO MUESTRA: El método login (líneas 85-130)
+
+    Future<Map<String, dynamic>?> login(String correo, String contrasena) async {
+      final db = await _dbHelper.database;
+
+      // 1. Verificar admin
+      if (correo == Admin.defaultAdmin.correo &&
+          contrasena == Admin.defaultAdmin.contrasena) {
+        return {'tipo': 'admin', 'datos': Admin.defaultAdmin};
+      }
+
+      // 2. Buscar en clientes
+      final List<Map<String, dynamic>> resClientes = await db.query(
+        'clientes',
+        where: 'correo = ? AND contrasena = ?',
+        whereArgs: [correo, contrasena],
+      );
+
+      if (resClientes.isNotEmpty) {
+        return {'tipo': 'cliente', 'datos': Cliente.fromMap(resClientes.first)};
+      }
+
+      // 3. Buscar en abogados
+      final List<Map<String, dynamic>> resAbogados = await db.query(
+        'abogados',
+        where: 'correo = ? AND contrasena = ?',
+        whereArgs: [correo, contrasena],
+      );
+
+      if (resAbogados.isNotEmpty) {
+        return {'tipo': 'abogado', 'datos': Abogado.fromMap(resAbogados.first)};
+      }
+
+      return null; // No encontrado
+    }
+
+QUÉ EXPLICAR:
+
+"El flujo de login tiene 3 pasos:
+
+PASO 1: ¿Es el admin?
+    if (correo == Admin.defaultAdmin.correo &&
+        contrasena == Admin.defaultAdmin.contrasena) {
+      return {'tipo': 'admin', ...};
+    }
+Verifica contra credenciales hardcodeadas del admin.
+
+PASO 2: ¿Es un cliente?
+    SELECT * FROM clientes 
+    WHERE correo = ? AND contrasena = ?
+
+El ? es parámetro. Los valores vienen en whereArgs: [correo, contrasena]
+Esto PROTEGE contra SQL injection.
+
+¿Qué es SQL injection?
+Atacante entra: correo: ' OR '1'='1
+Querría convertirse en: SELECT * FROM clientes WHERE correo = '' OR '1'='1'
+Esto retornaría TODOS los usuarios.
+
+Con parámetros:
+El '' OR '1'='1' se trata como TEXTO LITERAL.
+No se ejecuta como SQL.
+¡Protección!
+
+PASO 3: ¿Es un abogado?
+Mismo que clientes, pero en tabla 'abogados'.
+
+RETORNO:
+Si encuentra coincidencia:
+    {'tipo': 'cliente', 'datos': Cliente.fromMap(...)}
+
+El diccionario tiene:
+- tipo: Dice qué rol es
+- datos: El objeto usuario
+
+Si no encuentra nada:
+    return null;
+
+En login_screen.dart:
+    if (result != null) {
+      if (result['tipo'] == 'cliente') { navigate ClienteDashboard }
+      else if (result['tipo'] == 'abogado') { navigate AbogadoDashboard }
+      else { navigate AdminDashboard }
+    } else {
+      showError('Credenciales inválidas');
+    }"
+
+LUEGO MUESTRA: Método de obtener todos (línea 140-155)
+
+    Future<List<Abogado>> getAllAbogados() async {
+      final db = await _dbHelper.database;
+      final res = await db.query('abogados');
+      return res.map((row) => Abogado.fromMap(row)).toList();
+    }
+
+QUÉ EXPLICAR:
+"Consulta simple: SELECT * FROM abogados
+
+res = lista de diccionarios desde BD
+res.map(row) = itera cada fila
+Abogado.fromMap(row) = convierte a objeto
+.toList() = devuelve lista de Abogado
+
+Retorna: List<Abogado> tipado.
+
+Ventaja:
+En views, reciben objetos tipados, no diccionarios sueltos.
+Autocompletado en IDE funciona.
+Errores detectados en compile time."
+
+FINALMENTE MUESTRA: updateAbogadoVerification (línea 170-182)
+
+    Future<bool> updateAbogadoVerification(int id, bool verified) async {
+      final db = await _dbHelper.database;
+      final count = await db.update(
+        'abogados',
+        {'estado_verificado': verified ? 'true' : 'false'},
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      return count > 0;
+    }
+
+QUÉ EXPLICAR:
+"UPDATE query:
+
+    UPDATE abogados
+    SET estado_verificado = 'true'  (o 'false')
+    WHERE id = 3
+
+Parámetros:
+- id: Identificador del abogado
+- verified: true para verificar, false para desverificar
+
+verified ? 'true' : 'false'
+Esto es ternario: Si verified es true, usa 'true', si no usa 'false'
+
+Retorna count > 0:
+¿Cuántas filas se actualizaron?
+Si count > 0 → Se actualizó (id existía)
+Si count == 0 → No se encontró (id no existe)"
+
+RESALTA:
+→ Línea 27: try-catch (manejo de errores)
+→ Línea 91-94: Validación parametrizada (previene SQL injection)
+→ Línea 100: Cliente.fromMap() (conversión de tipo)
+→ Línea 148: .map().toList() (transformación)
+
+================================================================================
+PARTE 6: VISTAS - Estructura y Flujo
+================================================================================
+
+TIEMPO: 1 minuto (solo mencionar)
+
+NO PROFUNDICES EN VISTA (el jurado la ve funcionando)
+Solo muestra la estructura
+
+ABRE:
+[lib/views/auth/login_screen.dart]
+
+MUESTRA solo la estructura (primeras 40 líneas):
+
+    import 'package:flutter/material.dart';
+    import '../widgets/custom_textfield.dart';
+    import '../widgets/custom_button.dart';
+    import '../../controllers/auth_controller.dart';
+    import '../dashboards/cliente_dashboard.dart';
+    import '../dashboards/abogado_dashboard.dart';
+    import '../dashboards/admin_dashboard.dart';
+
+    class LoginScreen extends StatefulWidget {
+      const LoginScreen({super.key});
+
+      @override
+      State<LoginScreen> createState() => _LoginScreenState();
+    }
+
+    class _LoginScreenState extends State<LoginScreen> {
+      final _correoCtrl = TextEditingController();
+      final _passCtrl = TextEditingController();
+      final _authController = AuthController();
+      bool _isLoading = false;
+
+      void _login() async {
+        // ... método de login ...
+      }
+
+      @override
+      Widget build(BuildContext context) {
+        return Scaffold(
+          // ... UI aquí ...
+        );
+      }
+    }
+
+QUÉ EXPLICAR:
+"LoginScreen es un Widget.
+
+FLUJO:
+1. Usuario ingresa correo y contraseña
+2. Presiona botón 'Iniciar Sesión'
+3. Se ejecuta _login()
+4. _login() llama a _authController.login()
+5. AuthController consulta BD
+6. Si encuentra coincidencia, retorna tipo + datos
+7. LoginScreen ve el tipo y navega al dashboard correcto
+
+IMPORTACIONES (línea 1-7):
+Material Design (Flutter framework)
+custom_textfield, custom_button (componentes reutilizables)
+auth_controller (lógica de negocio)
+Dashboards (destinos de navegación)
+
+STATE:
+_correoCtrl, _passCtrl: Capturan lo que escribe el usuario
+_authController: Maneja login
+_isLoading: Muestra spinner mientras se valida
+
+WIDGET BUILD:
+Retorna Scaffold (estructura de pantalla)
+Con AppBar, cuerpo, etc."
+
+NO MUESTRES:
+- Todo el build() (es muy largo)
+- Detalles de layout (asume que saben Flutter)
+
+================================================================================
+PARTE 7: DASHBOARDS - Visión de conjunto
+================================================================================
+
+TIEMPO: 1 minuto (vista rápida)
+
+ABRE:
+[lib/views/dashboards/cliente_dashboard.dart]
+
+MUESTRA las primeras 50 líneas (estructura):
+
+    class ClienteDashboard extends StatefulWidget {
+      final Cliente cliente;
+      const ClienteDashboard({super.key, required this.cliente});
+
+      @override
+      State<ClienteDashboard> createState() => _ClienteDashboardState();
+    }
+
+    class _ClienteDashboardState extends State<ClienteDashboard> {
+      final _authController = AuthController();
+      late Future<List<Abogado>> _abogadosFuture;
+
+      @override
+      void initState() {
+        super.initState();
+        _abogadosFuture = _authController.getAllAbogados();
+      }
+
+QUÉ EXPLICAR:
+"ClienteDashboard recibe el Cliente autenticado.
+
+En initState():
+Carga la lista de abogados llamando getAllAbogados()
+Esto se ejecuta UNA SOLA VEZ cuando se crea el widget.
+
+Beneficio: No recarga cada vez que se redibuja."
+
+LUEGO ABRE:
+[lib/views/dashboards/admin_dashboard.dart]
+
+MUESTRA estructura similar:
+
+    class AdminDashboard extends StatefulWidget {
+      const AdminDashboard({super.key});
+
+      @override
+      State<AdminDashboard> createState() => _AdminDashboardState();
+    }
+
+    class _AdminDashboardState extends State<AdminDashboard> {
+      final _authController = AuthController();
+      late Future<void> _loadFuture;
+      List<Cliente> _clientes = [];
+      List<Abogado> _abogados = [];
+      bool _isLoading = false;
+
+QUÉ EXPLICAR:
+"Admin dashboard es más complejo.
+
+Carga:
+- _clientes: Lista de todos los clientes
+- _abogados: Lista de todos los abogados
+- _isLoading: Indicador mientras se actualizan
+
+Funcionalidad:
+Ver tabla de usuarios
+Verificar/desverificar abogados
+Las acciones requieren actualización de estado (_isLoading)"
+
+NO MUESTRES:
+- El build() completo (es UI)
+- Detalles de layout
+
+MENSAJE CLAVE:
+"Cada dashboard es diferente porque cada rol ve diferentes datos.
+Es polimorfismo: misma entrada (login), comportamiento diferente (vistas)."
+
+================================================================================
+PARTE 8: COMPONENTES REUTILIZABLES
+================================================================================
+
+TIEMPO: 30 segundos (mención rápida)
+
+ABRE:
+[lib/views/widgets/custom_button.dart]
+
+MUESTRA una vista rápida (no es crítico):
+
+    class CustomButton extends StatelessWidget {
+      final String text;
+      final VoidCallback onPressed;
+      final Color? color;
+      final bool isLoading;
+
+      const CustomButton({
+        required this.text,
+        required this.onPressed,
+        this.color,
+        this.isLoading = false,
+      });
+
+      @override
+      Widget build(BuildContext context) {
+        return ElevatedButton(
+          onPressed: isLoading ? null : onPressed,
+          child: isLoading ? CircularProgressIndicator() : Text(text),
+        );
+      }
+    }
+
+QUÉ EXPLICAR:
+"En lugar de crear botones en cada pantalla,
+lo definimos UNA sola vez en CustomButton.
+
+Propiedades:
+- text: Lo que dice el botón
+- onPressed: Qué hace al presionarlo
+- color: Color opcional
+- isLoading: Muestra spinner si está cargando
+
+Se reutiliza en:
+- Login button
+- Register button
+- Verification button (admin)
+- Logout button
+- Etc.
+
+BENEFICIO:
+Cambiar estilo de botones = 1 archivo
+No: 10 pantallas diferentes"
+
+NO PROFUNDICES:
+No expliques cada línea de build().
+Solo muestra el concepto de reutilización.
+
+================================================================================
+PARTE 9: FLUJO VISUAL DE LA APLICACIÓN
+================================================================================
+
+Esta es la navegación de la aplicación:
+
+    INICIO
+        │
+        ├─── Login ──→ Valida credenciales
+        │                  │
+        │                  ├─ Cliente? → ClienteDashboard
+        │                  ├─ Abogado? → AbogadoDashboard
+        │                  └─ Admin? → AdminDashboard
+        │
+        └─── Registro ──→ Pre-Register (elige rol)
+                             │
+                             ├─ Cliente? → RegisterClienteScreen
+                             │                   │
+                             │                   └─ InsertaDB → Login
+                             │
+                             └─ Abogado? → RegisterAbogadoScreen
+                                           │
+                                           └─ InsertaDB → Login
+
+    CLIENTE DASHBOARD:
+        - Ve lista de abogados verificados
+        - Puede ver perfil de abogado
+        - Puede contactar (en futuro)
+        - Puede cerrar sesión
+
+    ABOGADO DASHBOARD:
+        - Ve su perfil
+        - Ve estado de verificación (true/false)
+        - Si verificado → Es visible para clientes
+        - Si no verificado → Espera admin
+
+    ADMIN DASHBOARD:
+        - Ve tabla de clientes
+        - Ve tabla de abogados
+        - Puede verificar abogados (clic en botón)
+        - Cambio de estado → Actualiza BD
+        - Puede cerrar sesión
+
+QUÉ DECIR:
+"Este diagrama muestra todo el flujo.
+Cada punto de decisión corresponde a código en auth_controller.dart
+Cada destino es una vista diferente.
+
+Es una máquina de estados: En cada punto, hay un estado diferente."
+
+================================================================================
+PARTE 10: PUNTOS DE INTERÉS TÉCNICO A DESTACAR
+================================================================================
+
+Si quieres impresionar al jurado con conocimiento profundo, 
+abre estos archivos en momentos estratégicos:
+
+════════════════════════════════════════════════════════════════════════════
+PUNTO DE INTERÉS 1: Migraciones de Base de Datos
+════════════════════════════════════════════════════════════════════════════
+
+ABRE:
+[lib/controllers/db_helper.dart] Línea 40-50
+
+    Future _upgradeDB(Database db, int oldVersion, int newVersion) async {
+      if (oldVersion < 2) {
+        // Migración de v1 a v2: agregar columna de número telefónico
+        try {
+          await db.execute('ALTER TABLE abogados ADD COLUMN numero_telefonico TEXT');
+        } catch (e) {
+          // La columna ya existe, no es necesario hacer nada
+        }
+      }
+    }
+
+QUÉ EXPLICAR:
+"Aquí ves buena práctica: Migraciones.
+
+¿Qué es una migración?
+Cambio evolutivo en la base de datos.
+
+Ejemplo:
+- Versión 1: Tabla abogados sin teléfono
+- Versión 2: Tabla abogados CON teléfono
+
+Si usuario tiene app vieja, al actualizar:
+- Se ejecuta onUpgrade
+- Se agrega columna numero_telefonico
+- Datos existentes se preservan
+- Sin perder información
+
+Esto es IMPORTANTE en apps reales:
+No puedes borrar la BD cada vez que cambias versión.
+Los usuarios pierden sus datos.
+Las migraciones permiten evolucionar sin pérdida."
+
+════════════════════════════════════════════════════════════════════════════
+PUNTO DE INTERÉS 2: FutureBuilder para Carga Asincrónica
+════════════════════════════════════════════════════════════════════════════
+
+ABRE:
+[lib/views/dashboards/cliente_dashboard.dart] Línea 60+
+
+Busca:
+
+    FutureBuilder<List<Abogado>>(
+      future: _abogadosFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        } else if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        } else if (snapshot.hasData) {
+          final abogados = snapshot.data ?? [];
+          return ListView.builder(
+            itemCount: abogados.length,
+            itemBuilder: (context, index) {
+              return AbogadoCard(abogado: abogados[index]);
+            },
+          );
+        } else {
+          return const Center(child: Text('Sin abogados'));
+        }
+      },
+    )
+
+QUÉ EXPLICAR:
+"FutureBuilder maneja operaciones asincrónicas.
+
+FLUJO:
+1. future: _abogadosFuture inicia la carga
+2. Mientras carga → snapshot.connectionState == waiting
+   Muestra: CircularProgressIndicator (spinner)
+3. Si hay error → hasError true
+   Muestra: Mensaje de error
+4. Si tiene datos → hasData true
+   Muestra: ListView con abogados
+
+VENTAJA:
+Código limpio que maneja todos los estados sin callback hell."
+
+════════════════════════════════════════════════════════════════════════════
+PUNTO DE INTERÉS 3: Patrón Factory en Dart
+════════════════════════════════════════════════════════════════════════════
+
+ABRE:
+[lib/models/cliente_model.dart] Línea 60-75
+
+    factory Cliente.fromMap(Map<String, dynamic> map) {
+      return Cliente(
+        id: map['id'],
+        nombres: map['nombres'],
+        apellidos: map['apellidos'],
+        fechaNacimiento: map['fecha_nacimiento'],
+        correo: map['correo'],
+        contrasena: map['contrasena'],
+      );
+    }
+
+QUÉ EXPLICAR:
+"Factory es un patrón de creación.
+
+¿Por qué 'factory' y no constructor normal?
+Porque hace lógica antes de retornar el objeto.
+
+Ejemplo:
+    factory Cliente.fromMap(Map<String, dynamic> map) {
+      // Podrías agregar validaciones aquí
+      if (map['correo'].isEmpty) throw Exception('Correo inválido');
+      
+      return Cliente(...);
+    }
+
+O podrías cachear instancias:
+    static final _cache = {};
+    
+    factory Cliente.fromMap(Map<String, dynamic> map) {
+      if (_cache[map['id']] != null) {
+        return _cache[map['id']];  // Retorna cached
+      }
+      
+      final cliente = Cliente(...);
+      _cache[map['id']] = cliente;
+      return cliente;
+    }
+
+Factory permite lógica. Constructor normal no."
+
+════════════════════════════════════════════════════════════════════════════
+PUNTO DE INTERÉS 4: Validación Parametrizada (SQL Injection Prevention)
+════════════════════════════════════════════════════════════════════════════
+
+ABRE:
+[lib/controllers/auth_controller.dart] Línea 91-94
+
+    final List<Map<String, dynamic>> resClientes = await db.query(
+      'clientes',
+      where: 'correo = ? AND contrasena = ?',
+      whereArgs: [correo, contrasena],
+    );
+
+QUÉ EXPLICAR:
+"Este es código seguro.
+
+SEGURO:
+    where: 'correo = ? AND contrasena = ?',
+    whereArgs: [correo, contrasena],
+
+Los ? son placeholders.
+Los valores de whereArgs se insertan como DATOS, no como SQL.
+
+INSEGURO (NO HAGAS ESTO):
+    where: 'correo = $correo AND contrasena = $contrasena',
+
+Si alguien mete:
+  correo = " OR '1'='1
+Se convierte en:
+  WHERE correo = "" OR '1'='1' AND ...
+  
+Esto retornaría TODOS los usuarios.
+
+SQL INJECTION ATAQUE CLÁSICO.
+
+Parametrizado PREVIENE esto porque:
+El "" OR '1'='1' se trata como LITERAL.
+No se ejecuta como SQL.
+
+PRINCIPIO: NUNCA concatenes entrada de usuario en SQL.
+SIEMPRE usa parámetros."
+
+================================================================================
+PARTE 11: FRASES CLAVE PARA CERRAR DEMOSTRACIÓN
+================================================================================
+
+Al final de mostrar cada sección, di frases como estas:
+
+"Ves cómo todo está conectado: 
+ Modelo define estructura → Controller obtiene datos → Vista los muestra"
+
+"Esto es separación de responsabilidades. 
+ Si cambio la lógica de login, no afecta la vista."
+
+"La arquitectura MVC no es casual. 
+ Es resultado de 20 años de ingeniería de software."
+
+"Este es código producción-ready: 
+ documentado, seguro, escalable."
+
+"Los pequeños detalles como parametrización y migraciones 
+ son lo que distingue código junior de código senior."
+
+"Esta es la importancia de principios: 
+ Hoy es 1 tabla. Mañana puede ser 100. 
+ Buen diseño lo permite sin cambiar arquitectura."
+
+================================================================================
+RESUMEN: ORDEN RECOMENDADO PARA MOSTRAR ARCHIVOS
+================================================================================
+
+ORDEN PARA MÁXIMO IMPACTO:
+
+1. main.dart (30 seg)
+   - Qué: Punto de entrada
+   - Por qué: Muestra cómo se inicia todo
+
+2. app_theme.dart (30 seg)
+   - Qué: Diseño centralizado
+   - Por qué: Impacto visual, buena práctica
+
+3. cliente_model.dart + abogado_model.dart (1.5 min)
+   - Qué: Entidades
+   - Por qué: Enseña MVC Model
+
+4. db_helper.dart (2 min)
+   - Qué: Base de datos
+   - Por qué: Enseña persistencia, Singleton, SQL Schema
+
+5. auth_controller.dart (2 min)
+   - Qué: Lógica de autenticación
+   - Por qué: Enseña Control layer, seguridad
+
+6. login_screen.dart (1 min)
+   - Qué: Vista de login
+   - Por qué: Cierra el ciclo MVC
+
+7. dashboards (1 min)
+   - Qué: Vistas finales
+   - Por qué: Muestra que cada rol ve diferente
+
+TOTAL: ~10 minutos código + 5-7 minutos demostración = 15-17 minutos
+
+================================================================================
+FINAL: CHECKLIST ANTES DE EXPOSICIÓN
+================================================================================
+
+□ App funciona sin errores
+□ Datos de prueba listos (cliente, abogado, admin)
+□ VS Code con fuente aumentada
+□ Emulador/dispositivo con pantalla limpia
+□ Conexión a internet apagada (opcional, SQLite no la necesita)
+□ Este documento impreso o en segundo monitor
+□ Screenshots de respaldo si algo falla
+□ Práctica hablada (no leas guion)
+□ Contacto visual con jurado (no mires pantalla)
+□ Pausas entre conceptos (no atropelles)
+□ Seguridad en voz (no suenes dudoso)
+
+¡LISTO PARA TRIUNFAR!
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================

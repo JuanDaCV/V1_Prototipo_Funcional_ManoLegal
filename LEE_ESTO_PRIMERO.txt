@@ -1,0 +1,369 @@
+================================================================================
+                GUÍA RÁPIDA - CÓMO USAR ESTOS DOCUMENTOS
+================================================================================
+
+Has recibido 3 documentos estratégicamente diseñados para dominar tu exposición.
+
+================================================================================
+1️⃣ GUION_TECNICO_EXPOSICION.txt (⭐ DOCUMENTO PRINCIPAL)
+================================================================================
+
+QUÉ ES:
+Guion completo de tu exposición (15-20 minutos).
+Estructurado en 16 partes, cada una con:
+- Tiempo estimado
+- Qué decir EXACTAMENTE
+- Qué mostrar técnicamente
+- Puntos a resaltar
+- Qué NO mostrar
+
+CÓMO USARLO:
+1. Léelo completo ANTES de la exposición
+2. No lo memorices. Aprende el FLOW.
+3. Días antes: Práctica hablada con este guion
+4. Durante exposición: Usa como referencia si olvidas algo
+
+SECCIONES CLAVE:
+✓ Introducción y problemática
+✓ Concepto LegalTech
+✓ Identidad visual y diseño
+✓ Arquitectura técnica MVC
+✓ Base de datos y relaciones
+✓ Autenticación y control de flujo
+✓ Recorrido de demostración PASO A PASO
+✓ Explicación técnica para jurado
+✓ Aspectos destacables
+✓ Cómo explicar puntos débiles
+✓ Conclusiones y cierre
+✓ Preguntas anticipadas
+
+CONSEJO:
+Memoriza FRASES CLAVE no todo.
+El resto adapta a tu estilo.
+Naturalidad > Perfección.
+
+================================================================================
+2️⃣ MAPA_VISUAL_ARCHIVOS.txt (⭐ GUÍA TÉCNICA)
+================================================================================
+
+QUÉ ES:
+Mapa ESPECÍFICO de qué archivos abrir, en qué líneas, y qué decir.
+Sección por sección, mostrando código real.
+
+CÓMO USARLO:
+1. Ten este documento en segundo monitor o impreso
+2. Cuando guion dice "muestra tal archivo"
+   → Busca la sección aquí
+   → Sabe exactamente qué líneas mostrar
+   → Sabe qué explicar en cada línea
+
+SECCIONES:
+├─ Preparación (checklist antes de iniciar)
+├─ main.dart (punto de entrada)
+├─ app_theme.dart (diseño)
+├─ cliente_model.dart + abogado_model.dart (modelos)
+├─ db_helper.dart (base de datos)
+├─ auth_controller.dart (autenticación)
+├─ login_screen.dart + dashboards (vistas)
+├─ widgets reutilizables
+├─ puntos de interés técnico (impresiona al jurado)
+├─ frases clave para cerrar cada sección
+└─ orden recomendado para máximo impacto
+
+CONSEJO:
+Abre este doc en tablet o laptop secundaria.
+Cuando necesites referencia rápida → búscalo aquí.
+
+================================================================================
+3️⃣ FRASES_EXACTAS_RESPUESTAS.txt (⭐ RESPUESTAS A PREGUNTAS)
+================================================================================
+
+QUÉ ES:
+RESPUESTAS COMPLETAS y NATURALES a 13 preguntas que el jurado
+DEFINITIVAMENTE va a hacer.
+
+CÓMO USARLO:
+1. Memoriza respuestas clave (no palabra por palabra, concepto)
+2. Durante exposición si pregunta algo:
+   → Abre este doc rápidamente
+   → Busca la pregunta
+   → Adapta respuesta a tu voz
+   → Sonarás preparado pero natural
+
+PREGUNTAS CUBIERTAS:
+1. ¿Por qué SQLite y no la nube?
+2. ¿Las contraseñas están encriptadas?
+3. ¿Cómo previene fraude?
+4. ¿Por qué Flutter?
+5. ¿Cómo escalas a millones?
+6. ¿Qué datos sensibles maneja?
+7. ¿Cuál fue el mayor desafío?
+8. ¿Por qué no PWA?
+9. ¿Piensas comercializar?
+10. ¿Qué mejorarías?
+11. ¿Cómo aseguras mantenibilidad?
+12. ¿Vulnerable a SQL injection?
+13. ¿Comparación con otras apps?
+
+TAMBIÉN TIENE:
+✓ Frases exactas para introducción
+✓ Explicación de LegalTech
+✓ Frases de cierre
+✓ Tonalidad recomendada
+
+CONSEJO:
+Estas respuestas demuestran MADUREZ PROFESIONAL.
+Úsalas. El jurado notará la diferencia.
+
+================================================================================
+PLAN RECOMENDADO - SEMANA DE LA EXPOSICIÓN
+================================================================================
+
+📅 LUNES Y MARTES:
+□ Lee GUION_TECNICO_EXPOSICION.txt completo
+□ Toma notas de puntos clave
+□ Identifica qué partes te salen natural
+
+📅 MIÉRCOLES Y JUEVES:
+□ Practica hablada en voz alta (15-20 min)
+□ USA GUION_TECNICO como referencia
+□ Graba y escúchate
+□ Ajusta velocidad, pausas, énfasis
+□ Practica demostración en la app
+
+📅 VIERNES (Día anterior):
+□ Practica final (mínimo 2 veces completo)
+□ Verifica: App funciona, datos listos
+□ Imprime o carga MAPA_VISUAL_ARCHIVOS.txt
+□ Memoriza FRASES_EXACTAS_RESPUESTAS.txt
+
+📅 DÍA DE LA EXPOSICIÓN:
+□ Mañana: Meditación/relajación 20 min
+□ 30 min antes: Última práctica rápida (5 min)
+□ Positivo: "Lo que hice es sólido"
+□ Durante: Sigue GUION_TECNICO a alto nivel
+□ Preguntas: Consulta FRASES_EXACTAS_RESPUESTAS.txt si olvidas
+
+================================================================================
+ESTRUCTURA RECOMENDADA DURANTE EXPOSICIÓN
+================================================================================
+
+LLEVAR CONTIGO:
+1. Laptop con proyecto abierto
+2. Segundo monitor (opcional pero recomendado)
+3. MAPA_VISUAL_ARCHIVOS.txt en tablet/segundo monitor
+4. FRASES_EXACTAS_RESPUESTAS.txt impreso
+5. Agua
+6. Screenshots de backup (por si crash)
+
+POSICIÓN:
+- De frente al jurado
+- Laptop donde NO te tapa
+- Si usas segundo monitor: Míralo ocasionalmente
+- Proyector/pantalla visible para todos
+
+FLUJO:
+1. Introducción (sin pantalla - contacto visual)
+2. Mostrar app corriendo (30 seg)
+3. Vuelves a hablar (otro 30 seg)
+4. Abres VS Code
+5. Muestras archivos específicos
+6. Cierras VS Code
+7. Conclusión (sin código)
+
+NO:
+✗ Leas código línea por línea
+✗ Mires pantalla en introducción
+✗ Digas "uhhhh" o "eeeee"
+✗ Hables muy rápido
+✗ Muestres TODO el código
+
+SÍ:
+✓ Usa código como EVIDENCIA de concepto
+✓ Señala lo importante
+✓ Explica en tus palabras
+✓ Mantén ritmo (no aburridor)
+✓ Contacto visual
+
+================================================================================
+TIPS DE NERVIOSISMO
+================================================================================
+
+SI TE PONES NERVIOSO:
+
+1. RESPIRA: 
+   Inhalación profunda 4 seg → Pausa 4 seg → Exhalación 4 seg
+   Repite 5 veces
+
+2. RECUERDA:
+   El jurado QUIERE que tengas éxito.
+   No es enemigo. Es evaluador favorable.
+
+3. SILENCIO ES OK:
+   Si te olvidas algo, PAUSA 2 segundos.
+   Parece intencional.
+   Es mejor que "eeeeee" o apresurarse.
+
+4. CONFUNDE:
+   Si hablaste algo mal, CONTINÚA.
+   Nadie lo noté.
+   Volver atrás = parecer inseguro.
+
+5. OLVIDA FRASE:
+   Di con tus palabras.
+   Improvisa si es necesario.
+   Jurado valora profesionalismo > perfección.
+
+6. CRASH TÉCNICO:
+   Muestra screenshot de backup.
+   Di: "Esto es lo que verían".
+   Continúa con explicación.
+
+NO DEJES QUE UN ERROR TÉCNICO ARRUINE TU EXPOSICIÓN.
+
+================================================================================
+PUNTOS DE MÁXIMO IMPACTO (DESTACA AQUÍ)
+================================================================================
+
+Los jurados recuerdan principalmente 3-4 puntos.
+ENFATIZA ESTOS:
+
+1️⃣ ARQUITECTURA MVC LIMPIA:
+   "Esto es lo que distingue código profesional.
+   Separación clara. Mantenible. Escalable."
+   
+   Tiempo: 2 minutos en arquitectura
+
+2️⃣ SEGURIDAD - SQL PARAMETRIZADO:
+   "Esto previene ataques de inyección.
+   Es defensa en profundidad."
+   
+   Tiempo: 1 minuto mostrando código auth_controller
+
+3️⃣ CONTROL DE ACCESO POR ROLES:
+   "Aquí ves RBAC: roles diferentes, permisos diferentes.
+   Cliente ve una pantalla. Abogado ve otra. Admin ve todo.
+   Esto es arquitectura de seguridad."
+   
+   Tiempo: 2 minutos durante demostración
+
+4️⃣ IMPACTO SOCIAL:
+   "No es solo una app. Resuelve problema real.
+   Democratiza acceso a servicios legales en Cali.
+   Eso es por qué la hice."
+   
+   Tiempo: 30 seg en introducción y cierre
+
+SI JURADO PREGUNTA ALGO Y NO LO TIENES:
+Puedes decir: "Eso es una buena mejora para la siguiente iteración"
+Suena profesional. Reconoces limitación. Tienes visión de futuro.
+
+================================================================================
+EJERCICIO MENTAL - LA NOCHE ANTERIOR
+================================================================================
+
+Antes de dormir, visualiza:
+
+1. Entras a la sala
+2. Saludas con confianza
+3. Dices introducción (fluye natural)
+4. Muestras app (funciona perfecto)
+5. Abres código (explicas con seguridad)
+6. Jurado hace preguntas
+7. Responder cada una con calma
+8. Cierras: "Gracias por su tiempo"
+9. Jurado sonríe, asiente
+
+Esto REALMENTE ayuda. Tu subconsciente se prepara.
+
+================================================================================
+ÚLTIMAS PALABRAS
+================================================================================
+
+Has creado una APP SÓLIDA.
+Arquitectura limpia. Funciona bien. Código profesional.
+
+Estos documentos son para que la exposición REFLEJE la calidad del trabajo.
+
+No te prepares para convencer.
+Prepárate para COMUNICAR.
+
+Los jurados ya verán que es bueno.
+Tu trabajo es explicar POR QUÉ es bueno.
+
+Confianza. Naturalidad. Pasión.
+
+Eso es lo que necesitas.
+
+¡VAMOS!
+
+================================================================================
+PREGUNTAS FRECUENTES SOBRE ESTOS DOCUMENTOS
+================================================================================
+
+P: ¿Necesito memorizar TODO?
+R: No. Memoriza 5-6 frases clave y flujo general.
+   Lo demás adapta con tus palabras.
+
+P: ¿Qué si me trabó durante la exposición?
+R: Pausa. Respira. Continúa. Nadie lo notó.
+   El silencio del orador ≠ silencio del público.
+
+P: ¿Debo leer el código en voz alta?
+R: No. Señala lo importante. Explica en tus palabras.
+   "Aquí ves parametrización SQL" > Leer código línea por línea.
+
+P: ¿Y si jurado pregunta algo no previsto?
+R: Di la verdad. "Es buena pregunta. No la había considerado".
+   Luego da tu mejor análisis.
+   Honestidad > fingir que sabes.
+
+P: ¿Cuántas veces debo practicar?
+R: Mínimo 3 veces completo.
+   Máximo 10 (pasado eso no mejora mucho).
+   5-7 es ideal.
+
+P: ¿Uso los documentos durante exposición?
+R: DURANTE, NO. Solo como referencia rápida si olvidas.
+   Prepárate PARA no necesitarlos.
+
+P: ¿Son suficientes estos documentos?
+R: SÍ para la parte técnica y flujo.
+   Lo que FALTA es tu práctica hablada.
+   Haz eso varias veces.
+
+P: ¿Si me pregunta algo sobre seguridad que no sé?
+R: FRASES_EXACTAS_RESPUESTAS.txt cubre las principales.
+   Si es algo obscuro, admite: "No he profundizado ahí. Sería tema
+   de investigación futura."
+
+================================================================================
+REPOSITORIO MENTAL - RESUMEN
+================================================================================
+
+¿Qué son estos documentos?
+Tu blueprint completo para dominar la exposición.
+
+¿Cómo los uso?
+GUION = Flujo y qué decir
+MAPA = Referencia técnica de código
+FRASES = Respuestas anticipadas
+
+¿Cuándo los consulto?
+GUION: Preparación días antes
+MAPA: Ocasionalmente durante (si olvidas qué archivo)
+FRASES: Si jurado pregunta algo
+
+¿Garantiza éxito?
+No. Garantiza PREPARACIÓN.
+El éxito depende de:
+✓ Que estés preparado (✓ cubierto)
+✓ Que practiques hablado (depende de ti)
+✓ Que tengas confianza (depende de ti)
+✓ Que la app funcione (tu responsabilidad)
+
+Hicimos nuestra parte. Ahora te toca.
+
+¡ADELANTE!
+
+================================================================================
